@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>raxxit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>👋 Hi Rax</h1>
+    </header>
+
+    <main>
+        <section class="input-form">
+            
+            <div class="clear-button-corner">
+                <button type="button" id="clear-data-btn" class="clear-btn">🗑️ Clear All</button>
+            </div>
+            
+            <h2>➕ Log New Shift</h2>
+            <form id="shift-form">
+                
+                <div class="date-display-group">
+                    <label for="shift-date">Select Date:</label>
+                    <input type="date" id="shift-date" required>
+                    <p id="selected-day" class="day-indicator">Day: Select a Date</p>
+                </div>
+
+                <div class="form-group shift-selection">
+                    <label>Select Shift Type:</label>
+                    <div class="shift-buttons">
+                        <input type="radio" id="shift-general" name="shift-type" value="GENERAL" required>
+                        <label for="shift-general">GENERAL</label>
+
+                        <input type="radio" id="shift-1st" name="shift-type" value="1st">
+                        <label for="shift-1st">1st</label>
+                        
+                        <input type="radio" id="shift-2nd" name="shift-type" value="2nd">
+                        <label for="shift-2nd">2nd</label>
+                        
+                        <input type="radio" id="shift-night" name="shift-type" value="NIGHT">
+                        <label for="shift-night">NIGHT</label>
+                        
+                        <input type="radio" id="shift-ot" name="shift-type" value="OT">
+                        <label for="shift-ot">OT</label>
+
+                        <input type="radio" id="shift-sunday" name="shift-type" value="SUNDAY">
+                        <label for="shift-sunday">SUNDAY</label>
+                    </div>
+                </div>
+
+                <div id="ot-input-area" class="form-group ot-area hidden">
+                    <label for="ot-hours">OT Hours (e.g., 4.5):</label>
+                    <input type="number" id="ot-hours" step="0.5" min="0" placeholder="Enter hours">
+                    <button type="button" id="ot-ok-btn" class="ok-btn">OK</button>
+                    <p id="ot-status" class="ot-status"></p>
+                </div>
+                
+                <p id="error-message" class="error-msg"></p>
+            </form>
+            
+            <div class="action-buttons">
+                <button type="submit" form="shift-form" class="submit-btn">💾 Submit Shift</button>
+                <button type="button" id="show-data-btn" class="show-btn">👀 Show History</button>
+            </div>
+            
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

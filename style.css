@@ -1,0 +1,308 @@
+/* Custom Properties for easy color changes */
+:root {
+    --bg-color: #121212;
+    --card-color: #1f1f1f;
+    --text-color: #e0e0e0;
+    --accent-color: #00bcd4; /* Teal/Cyan */
+    --secondary-color: #f57c00; /* Orange */
+    --delete-color: #d32f2f; /* Deep Red */
+    --border-color: #333;
+    --sunday-color: #3f51b5; /* Indigo/Blue for Sunday highlight */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Global Styles */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--card-color);
+    padding: 20px 40px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+header h1 {
+    margin: 0 0 5px 0;
+    color: var(--accent-color);
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 10px; 
+}
+
+/* Section Styling */
+.input-form {
+    position: relative; 
+    background-color: var(--card-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0; 
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- CLEAR BUTTON CORNER STYLING --- */
+.clear-button-corner {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.clear-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    white-space: nowrap;
+    background-color: var(--delete-color);
+    color: white;
+}
+
+.clear-btn:hover {
+    background-color: #c62828;
+}
+
+/* --- ACTION BUTTONS (BOTTOM) STYLING --- */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.submit-btn, .show-btn { 
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-btn {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.submit-btn:hover {
+    background-color: #0097a7;
+}
+
+.show-btn {
+    background-color: #555;
+    color: var(--text-color);
+}
+
+.show-btn:hover {
+    background-color: #777;
+}
+
+/* Date & Day Input */
+.date-display-group input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-sizing: border-box;
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.day-indicator {
+    font-style: italic;
+    color: var(--accent-color);
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+/* Shift Button Styling (Radio Toggles) */
+.shift-selection {
+    margin-bottom: 25px;
+    /* Ensure centering of the whole shift selection block */
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+}
+
+.shift-selection label { /* Styles for the "Select Shift Type:" text */
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.shift-buttons {
+    /* --- ALIGNMENT: Strict 3-Column Grid --- */
+    display: grid;
+    /* Creates 3 columns of equal width */
+    grid-template-columns: repeat(3, 1fr); 
+    /* Increased width to fit 3 buttons comfortably */
+    max-width: 450px; 
+    width: 100%; 
+    gap: 10px; 
+    justify-items: center; 
+    align-items: center; 
+}
+
+.shift-buttons input[type="radio"] {
+    display: none;
+}
+
+.shift-buttons label {
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    /* Fixed height and 100% width for uniform buttons */
+    height: 45px; 
+    width: 100%; 
+    padding: 0 10px; 
+    border-radius: 25px;
+    border: 2px solid var(--border-color);
+    background-color: #2a2a2a;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    box-sizing: border-box; 
+}
+
+/* Checked state */
+.shift-buttons input[type="radio"]:checked + label {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+}
+
+/* Responsive adjustment for single column on very small screens */
+@media (max-width: 480px) {
+    .shift-buttons {
+        grid-template-columns: 1fr; /* Single column layout on small screens */
+        max-width: 200px; 
+    }
+}
+
+
+/* OT Input Area */
+.ot-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.ot-area label {
+    white-space: nowrap;
+    flex-basis: 100%; 
+    margin-bottom: 5px;
+}
+#ot-hours {
+    flex-grow: 1;
+    min-width: 100px;
+}
+
+/* Table Styling (for dynamically generated report page) */
+.filter-bar { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: flex-end; 
+    align-items: center; 
+    margin-bottom: 20px; 
+    padding: 10px; 
+    background-color: #2a2a2a; 
+    border-radius: 6px; 
+}
+.filter-bar label { 
+    margin-right: 10px; 
+    font-weight: bold; 
+}
+#month-filter { 
+    padding: 8px; 
+    border-radius: 4px; 
+    background-color: var(--bg-color); 
+    color: var(--text-color); 
+    border: 1px solid var(--border-color); 
+    flex-grow: 1; 
+}
+
+#shift-history-table, #summary-table, #earnings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: left;
+}
+
+#shift-history-table th, #shift-history-table td,
+#summary-table th, #summary-table td,
+#earnings-table th, #earnings-table td {
+    padding: 12px;
+    border: 1px solid var(--border-color); 
+}
+
+#shift-history-table th, #summary-table th, #earnings-table th {
+    background-color: var(--border-color);
+    color: var(--accent-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+/* --- SUNDAY HIGHLIGHTING STYLE --- */
+.sunday-shift {
+    background-color: var(--sunday-color) !important; /* Indigo background */
+    color: white; 
+    font-weight: bold;
+}
+#shift-history-table tbody tr:not(.sunday-shift):hover {
+    background-color: #2a2a2a;
+}
+#shift-history-table tbody tr.sunday-shift:hover {
+    background-color: #4b62d2 !important; /* Slightly darker indigo on hover */
+}
+
+#shift-history-table tbody tr:hover {
+    background-color: #2a2a2a;
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-size: 0.9em;
+    margin-top: 40px;
+}
